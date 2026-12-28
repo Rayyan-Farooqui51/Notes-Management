@@ -15,7 +15,10 @@ function NoteForm({onNoteCreated}) {
         setLoading(true);
 
         try{
-            await createNote({title,content});
+            await createNote({
+                title:title.trim(),
+                content:content.trim()
+            });
         
             setTitle("");
             setContent("");

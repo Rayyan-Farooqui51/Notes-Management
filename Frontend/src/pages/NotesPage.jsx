@@ -9,6 +9,7 @@ function NotesPage() {
     const [error,setError] = useState(null);
 
     const loadNotes = async () => {
+        setError(null);
         try{
             const response = await getAllNotes();
             
