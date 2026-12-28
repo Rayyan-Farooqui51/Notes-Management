@@ -3,7 +3,7 @@ package com.notesmanagement.service;
 import com.notesmanagement.dto.request.NoteRequest;
 import com.notesmanagement.dto.response.NoteResponse;
 import com.notesmanagement.entity.Note;
-import com.notesmanagement.exception.NoteNotFoundException;
+import com.notesmanagement.exception.ResourceNotFoundException;
 import com.notesmanagement.repository.NoteRepository;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
@@ -40,7 +40,7 @@ public class NoteService {
     public NoteResponse getNoteById(Long id){
         Optional<Note> noteOptional = noteRepository.findById(id);
 
-        Note note = noteOptional.orElseThrow(()-> new NoteNotFoundException("Note not found with id: " + id));
+        Note note = noteOptional.orElseThrow(()-> new ResourceNotFoundException("Note not found with id: " + id));
 
         return convertNote(note);
     }
@@ -48,7 +48,7 @@ public class NoteService {
     @Transactional
     public NoteResponse updateNote(Long id, NoteRequest noteRequest){
         Note note = noteRepository.findById(id).orElseThrow(
-                ()-> new NoteNotFoundException("Note not found with id: " + id)
+                ()-> new ResourceNotFoundException(("Note not found with id: " + id))
         );
 
         note.setTitle(noteRequest.getTitle());
@@ -60,7 +60,7 @@ public class NoteService {
 
     @Transactional
     public void deleteNote(Long id){
-        noteRepository.delete(noteRepository.findById(id).orElseThrow(()-> new NoteNotFoundException("Note not found with id: " + id)));
+        noteRepository.delete(noteRepository.findById(id).orElseThrow(()-> new ResourceNotFoundException(("Note not found with id: " + id))));
     }
 
     private NoteResponse convertNote(Note note){

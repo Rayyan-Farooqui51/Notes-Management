@@ -20,13 +20,13 @@ public class NoteController {
         this.noteService = noteService;
     }
 
-    @PostMapping()
+    @PostMapping
     public ResponseEntity<NoteResponse> createNote(@Valid @RequestBody NoteRequest noteRequest){
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(noteService.createNote(noteRequest));
     }
 
-    @GetMapping()
+    @GetMapping
     public ResponseEntity<List<NoteResponse>> getAllNotes(){
        return ResponseEntity.ok(noteService.getAllNotes());
     }
