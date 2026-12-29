@@ -134,14 +134,14 @@ function NoteEditorPage() {
                     <button
                         type="submit"
                         disabled={saving}
-                        className="px-5 py-2.5 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                        className="px-4 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0"
                     >
                         {saving ? "Saving..." : "Save Changes"}
                     </button>
 
                     <Link
                         to={`/notes/${id}`}
-                        className="inline-flex items-center px-5 py-2.5 text-gray-700 font-medium border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+                        className="inline-flex items-center px-4 py-2  text-gray-700 font-medium border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors whitespace-nowrap shrink-0"
                     >
                         Cancel
                     </Link> 

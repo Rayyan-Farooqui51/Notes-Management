@@ -11,6 +11,15 @@ function NoteDetailPage() {
     const navigate = useNavigate();
     const {id} = useParams();
 
+    const dateTimeFormatter = new Intl.DateTimeFormat("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
+    });
+
     useEffect( ()=>{
         let ignore = false
         const fetchNote = async () =>{
@@ -77,8 +86,17 @@ function NoteDetailPage() {
                 <header>
                     <h1 className="text-3xl font-bold text-gray-900 mb-4">{note.title}</h1>
                     <div className="flex flex-col sm:flex-row sm:gap-6 gap-2 text-sm text-gray-500">
-                        <p className="">Created: <time dateTime={note.createdAt}>{new Date(note.createdAt).toLocaleString()}</time></p>
-                        <p>Last updated: <time dateTime={note.updatedAt}>{new Date(note.updatedAt).toLocaleString()}</time></p>
+                        <p>
+                            Created: <time dateTime={note.createdAt}>
+                                {dateTimeFormatter.format(new Date(note.createdAt))}
+                            </time>
+                        </p>
+
+                        <p>
+                            Last updated: <time dateTime={note.updatedAt}>
+                                {dateTimeFormatter.format(new Date(note.updatedAt))}
+                            </time>
+                        </p>
                     </div>
                 </header>
                 <section className="mt-8 pt-6 border-t border-gray-200">
