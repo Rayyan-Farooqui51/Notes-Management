@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { getAllNotes } from "../api/notesApi";
 import NoteCard from "../components/NoteCard";
-import NoteForm from "../components/NoteForm";
 
 function NotesPage() {
     const [notes,setNotes] = useState([]);
@@ -34,7 +33,6 @@ function NotesPage() {
     return (
         <>
             <h1>My Notes</h1>
-            <NoteForm onNoteCreated={loadNotes}/>
 
            {notes.length === 0 ? (
                 <p>No notes found.</p>
@@ -43,13 +41,9 @@ function NotesPage() {
                     <NoteCard key={note.id} note={note} />
                 ))
             )}
-
-            
-
         </>
     )
 
-    
 }
 
 export default NotesPage;
