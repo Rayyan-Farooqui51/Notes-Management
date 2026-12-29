@@ -44,7 +44,11 @@ function NoteDetailPage() {
             <br />
             <small>{new Date(note.updatedAt).toLocaleString()}</small>
             <br />
-            <Link to='/notes'>Back</Link>
+            <div>
+                <Link to={`/notes/${id}/edit`}>Edit</Link>
+                <br />
+                <Link to='/notes'>Back</Link>
+            </div>
         </>
     )
 
