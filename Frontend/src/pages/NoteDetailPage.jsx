@@ -57,21 +57,48 @@ function NoteDetailPage() {
     if(loading) return <p>Loading Note...</p>
     if(error !== null) return <p>{error}</p>
     if(note !== null) return( 
-        <>
-            <h3>{note.title}</h3>
-            <p>{note.content}</p>
-            <small>{new Date(note.createdAt).toLocaleString()}</small>
-            <br />
-            <small>{new Date(note.updatedAt).toLocaleString()}</small>
-            <br />
-            <div>
-                <Link to={`/notes/${id}/edit`}>Edit</Link>
-                <br />
-                <Link to='/notes'>Back</Link>
-            </div>
-            {deleteError !== null && <p>{deleteError}</p>}
-            <button onClick={handleDelete} disabled={deleting}>{deleting ?"Deleting..." : "Delete"}</button>
-        </>
+        <main className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+            <article className="bg-white border border-gray-200 rounded-xl shadow-sm p-6 sm:p-8">
+                <header>
+                    <h1 className="text-3xl font-bold text-gray-900 mb-4">{note.title}</h1>
+                    <div className="flex flex-col sm:flex-row sm:gap-6 gap-2 text-sm text-gray-500">
+                        <p className="">Created: <time dateTime={note.createdAt}>{new Date(note.createdAt).toLocaleString()}</time></p>
+                        <p>Last updated: <time dateTime={note.updatedAt}>{new Date(note.updatedAt).toLocaleString()}</time></p>
+                    </div>
+                </header>
+                <section className="mt-8 pt-6 border-t border-gray-200">
+                    <p className="whitespace-pre-wrap wrap-break-word text-gray-700 leading-7">{note.content}</p>
+                </section>
+                <div className="flex flex-wrap items-center gap-3 mt-8">
+                    <Link
+                        to={`/notes/${id}/edit`}
+                        className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                    >
+                        Edit
+                    </Link>
+
+                    <button
+                        onClick={handleDelete}
+                        disabled={deleting}
+                        className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                    >
+                        {deleting ?"Deleting..." : "Delete"}
+                    </button>
+
+                    <Link
+                        to='/notes'
+                        className="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors"
+                    >
+                        Back
+                    </Link>
+                </div>
+                {deleteError !== null && (
+                    <p className="mt-4 p-3 text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg">
+                        {deleteError}
+                    </p>
+                )}
+            </article>
+        </main>
     )
 
     return <p>Note not available.</p>;
