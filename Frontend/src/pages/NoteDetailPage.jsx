@@ -54,8 +54,23 @@ function NoteDetailPage() {
         }
     }
 
-    if(loading) return <p>Loading Note...</p>
-    if(error !== null) return <p>{error}</p>
+    if(loading) {
+        return(
+            <main className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+                <p className="text-gray-500 text-center py-12">Loading Note...</p>
+            </main>
+        ); 
+    }
+        
+    if(error !== null){
+        return(
+            <main className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+                <p className="p-4 text-red-700 bg-red-50 border border-red-200 rounded-lg">{error}</p>
+
+            </main>
+        ) 
+    } 
+
     if(note !== null) return( 
         <main className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
             <article className="bg-white border border-gray-200 rounded-xl shadow-sm p-6 sm:p-8">
@@ -101,7 +116,13 @@ function NoteDetailPage() {
         </main>
     )
 
-    return <p>Note not available.</p>;
+    return (
+        <main className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+            <p className="text-center text-gray-500 py-12 bg-gray-50 border border-gray-200 rounded-lg">
+                Note not available.
+            </p>
+        </main>
+    );
 }
 
 export default NoteDetailPage;
