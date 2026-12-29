@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
-import { getNoteById } from "../api/notesApi";
-import NoteCard from "../components/NoteCard";
+import { useParams, Link, useNavigate } from "react-router-dom";
+import { getNoteById, deleteNote } from "../api/notesApi";
 
 function NoteDetailPage() {
     const [note,setNote] = useState(null);
     const [loading,setLoading] = useState(true);
     const [error,setError] = useState(null);
+    const [deleting, setDeleting] = useState(false);
+    const [deleteError, setDeleteError] = useState(null);
+    const navigate = useNavigate();
     const {id} = useParams();
 
     useEffect( ()=>{
@@ -34,6 +36,24 @@ function NoteDetailPage() {
 
     },[id])
 
+    const handleDelete = async () => {
+        const confirmed = window.confirm("Do you want to delete this note?");
+        if(!confirmed) return;
+        setDeleteError(null);
+        setDeleting(true);
+        
+        try{ 
+            await deleteNote(id);
+            navigate(`/notes`);
+        }
+        catch(error){
+            setDeleteError(error.response?.data?.message || error.message || "Cannot delete the note.")
+        }
+        finally{
+            setDeleting(false);
+        }
+    }
+
     if(loading) return <p>Loading Note...</p>
     if(error !== null) return <p>{error}</p>
     if(note !== null) return( 
@@ -49,6 +69,8 @@ function NoteDetailPage() {
                 <br />
                 <Link to='/notes'>Back</Link>
             </div>
+            {deleteError !== null && <p>{deleteError}</p>}
+            <button onClick={handleDelete} disabled={deleting}>{deleting ?"Deleting..." : "Delete"}</button>
         </>
     )
 
